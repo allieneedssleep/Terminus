@@ -1197,9 +1197,12 @@ static void KSLideLogToContext(void *opaque, const char *message) {
         return nil;
     }
     uint32_t sourceSubtype = Read32(data, 8);
+    // Templates ship for H16 (7), the H18 zero carrier (11), or the exact H12
+    // device (3).  Any of these may be retargeted to the profile's ANE type.
     if (Read32(data, 0) != 0xbeefface || Read32(data, 4) != 0x80 ||
         !_profile->hwxCPUSubtype ||
-        (sourceSubtype != 7 && sourceSubtype != _profile->hwxCPUSubtype)) {
+        (sourceSubtype != 7 && sourceSubtype != 11 &&
+         sourceSubtype != _profile->hwxCPUSubtype)) {
         [self fail:[NSString stringWithFormat:@"template %@ header mismatch", name]
               code:10 error:error];
         return nil;

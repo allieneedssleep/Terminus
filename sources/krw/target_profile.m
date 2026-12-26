@@ -487,10 +487,11 @@ static const KRWTargetProfile kProfiles[] = {
     },
     {
         // iPhone 16e (A18) on 27.2 beta 4.  Every kernel address below comes
-        // from the exact 24B5110a kernelcache.  The H16 ANE caller saves its
+        // from the exact 24B5110a kernelcache.  The ANE driver saves its
         // result object in x27 at planes 235/236, uses saved x25 at 91/92 for
         // UMAX, and keeps the H18 zero geometry at planes 103/104 and 105/106.
         // It reads the post-parser pair at the legacy +0x2748/+0x2750 slots.
+        // The A18 Neural Engine is H17, whose HWX CPU subtype is 9.
         .identifier = "iphone17,5-24B5110a",
         .machine = "iPhone17,5",
         .build = "24B5110a",
@@ -535,7 +536,7 @@ static const KRWTargetProfile kProfiles[] = {
         .readPostObjectLinkOffset = 0,
         .readSinkLowPlane = 235,
         .readSinkHighPlane = 236,
-        .hwxCPUSubtype = 11,
+        .hwxCPUSubtype = 9,
         .readTemplate = "read_template",
         .readTemplateSize = 65536,
         .readTemplateSHA256 =

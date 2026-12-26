@@ -61,7 +61,7 @@
     },
     "host_stats_signature": "0xfffffff00ac35d04",
     "host_stats_variant": "umull",
-    "hwx_cpu_subtype": 11,
+    "hwx_cpu_subtype": 9,
     "kernelcache_member": "kernelcache.release.v59",
     "scratch_derivation": "final page-aligned 0x3000 zero bytes immediately before __LINKINFO at 0xfffffff00ba14000",
     "trace_counter_offset": "0x1ca28",
