@@ -486,6 +486,80 @@ static const KRWTargetProfile kProfiles[] = {
         .zeroMapCount = 2,
     },
     {
+        // iPhone 16e (A18) on 27.2 beta 4.  Every kernel address below comes
+        // from the exact 24B5110a kernelcache.  The H16 ANE caller saves its
+        // result object in x27 at planes 235/236, uses saved x25 at 91/92 for
+        // UMAX, and keeps the H18 zero geometry at planes 103/104 and 105/106.
+        // It reads the post-parser pair at the legacy +0x2748/+0x2750 slots.
+        .identifier = "iphone17,5-24B5110a",
+        .machine = "iPhone17,5",
+        .build = "24B5110a",
+        .capabilities = KRWCapabilityBootKCRead |
+            KRWCapabilityBootKCWrite |
+            KRWCapabilityUnalignedBufferIO |
+            KRWCapabilityExactRelayRestore |
+            KRWCapabilityTransientZeroWrite |
+            KRWCapabilityArbitraryMappedRead |
+            KRWCapabilityArbitraryMappedWrite |
+            KRWCapabilityCrossQwordIO |
+            KRWCapabilityCrossPageIO |
+            KRWCapabilityNeighborPreserving |
+            KRWCapabilityPersistentLifecycle,
+        .staticKernelBase = 0xfffffff00700c000ULL,
+        .imageSize = 0x4a08000ULL,
+        .traceRingBase = 0xfffffff00b9cdb10ULL,
+        .traceRingCounter = 0xfffffff00b9e5b10ULL,
+        // Final page-aligned zero-filled 0x3000 bytes immediately before
+        // __LINKINFO at 0xfffffff00ba14000.
+        .scratchBase = 0xfffffff00ba11000ULL,
+        .scratchSize = 0x3000ULL,
+        .textExecBase = 0xfffffff00abac000ULL,
+        .textExecProbeSize = 0x100000ULL,
+        .hostVMInfo64ControlBase = 0xfffffff00b778168ULL,
+        .hostVMInfo64DataBase = 0xfffffff00b867030ULL,
+        .hostVMInfo64Size = 0x1a0,
+        // host_statistics64 flavor 3/count 4 selects slot 7; flavor 5/count
+        // 12 selects slot 2 and observes slot 7's backing-pointer field.
+        .bulkReadControlBase = 0xfffffff00b778258ULL,
+        .bulkReadDataBase = 0xfffffff00b8672ccULL,
+        .bulkReadFlavor = 3,
+        .bulkReadCount = 4,
+        .bulkReadAckControlBase = 0xfffffff00b778190ULL,
+        .bulkReadAckDataBase = 0xfffffff00b8671d0ULL,
+        .bulkReadAckFlavor = 5,
+        .bulkReadAckCount = 12,
+        // The caller reads the post-parser {aux, target-0x40} pair at the
+        // legacy +0x2748/+0x2750 slots already published by the read setup.
+        // Its result object is x27, which the consumer saves at 235/236;
+        // the context register x19 stays at planes 251/252.
+        .readPostObjectLinkOffset = 0,
+        .readSinkLowPlane = 235,
+        .readSinkHighPlane = 236,
+        .hwxCPUSubtype = 11,
+        .readTemplate = "read_template",
+        .readTemplateSize = 65536,
+        .readTemplateSHA256 =
+            "40105d616b233d7cc629b5ab58f213d419ae00c2840d3d5771ce337b08cb1e24",
+        .writeTemplate = "write_max_template",
+        .writeTemplateSize = 81920,
+        .writeTemplateSHA256 =
+            "e42142a4703dc6f575eda8ce3b3044a77a4b35b51b22a731455c3585d188e280",
+        .writeLowPlane = 91,
+        .writeHighPlane = 92,
+        // H16 populateBindIO still resolves the bind-validation vector at
+        // procedure +0x160.
+        .exactBindVectorOffset = 0x160,
+        .exactWriteTemplate = "write_exact6_template",
+        .exactWriteTemplateSize = 81920,
+        .exactWriteTemplateSHA256 =
+            "8c176a4379c7c7ad30558ba5452c3f1f573f7b3bb430ddff48ae14a08cc8b636",
+        .zeroTemplate = "zero_h18_template",
+        .zeroTemplateSize = 81920,
+        .zeroTemplateSHA256 =
+            "c12e9328a4a7a0c16a402ad9a9706ba77c3a480853ebaab8f4db116c8747b83d",
+        .zeroMapCount = 2,
+    },
+    {
         .identifier = "iphone19,4-24C65",
         .machine = "iPhone19,4",
         .build = "24C65",
