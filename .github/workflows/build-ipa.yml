@@ -27,7 +27,6 @@ jobs:
             -target Terminus \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
             CONFIGURATION_BUILD_DIR="$PWD/build/out" \
             ARCHS=arm64e \
             ONLY_ACTIVE_ARCH=NO \
